@@ -1,0 +1,16 @@
+endpoints we will have:
+
+-for authentification:
+POST /auth/signup
+POST /auth/signin
+
+-for projects
+GET /projects/
+POST /projects/
+GET /projects/{project_id}
+DELETE /projects/{project_id}
+
+-for experiments
+POST /projects/{project_id}/experiments
+GET /projects/{project_id}/experiments
+GET /experiments/{experiment_id}
