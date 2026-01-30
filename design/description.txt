@@ -1,0 +1,20 @@
+-ML Experiment Tracking API:
+a FastAPI-based backend for managing ml projects, datasets,
+and tracking training experiments over time.
+
+** Basic Features**
+-Details:
+1- sign up & in: the user can create an account 
+2- Projct: the user can create a project while specifying a name and description and 
+    a categorie(CV, NLP , Time Series, ..)
+3-The user in one project can add different experiments for example 
+    {Model: LSTM, 
+     metrics:{accuracy: .9, F1:.75} ,
+     parameters : {episodes: 200 , learning-rate:.001}}
+
+4-two rules (just to learn jwt authorisation): admin to maintain the app(he can see everything)
+              user can see only his project
+
+
+** advanced features ** 
+- the user can add also his datasets (images , csv file , etc)

@@ -1,0 +1,4 @@
+# Modèle créé le : Fri Jan 30 01:16:59 WEST 2026  
+User (id_User, username_User, email_User, password_User, is_admin_User, created_at_User)
+Project (id_Project, name_Project, description_Project, category_Project, created_at_Project, #id_User)
+Experiment (id_Experiment, model_Experiment, parameters_Experiment, metrics_Experiment, created_at_Experiment, #id_Project) 
