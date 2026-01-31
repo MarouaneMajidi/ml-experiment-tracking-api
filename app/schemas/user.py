@@ -9,3 +9,7 @@ class UserSent(BaseModel):
 class UserResponse(BaseModel):
     username:str
     email:str
+
+class User_conn(BaseModel):
+    email:str
+    password:str
