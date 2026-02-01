@@ -1,8 +1,10 @@
 from typing import List, Optional
 from datetime import datetime
 from sqlalchemy import func
-from sqlmodel import Field, SQLModel 
+from sqlmodel import Field, SQLModel , Relationship
+from enum import Enum
 
+# User (id_User, username_User, email_User, password_User, is_admin_User, created_at_User)
 
 class User(SQLModel, table=True):
     __tablename__ = "users"
@@ -13,3 +15,29 @@ class User(SQLModel, table=True):
     password: str = Field(max_length=255)
     is_admin: bool = Field(default=False)
     created_at: datetime = Field(sa_column_kwargs={"server_default": func.now()})
+
+    projects: list["Project"] = Relationship(back_populates="user")
+
+
+
+# Project (id_Project, name_Project, description_Project, category_Project,
+#  created_at_Project, #id_User)
+class project_cat(str,Enum):
+    CV = 'CV'
+    NLP = 'NLP'
+    TS = 'TS'
+    RL = 'RL'
+
+class Project(SQLModel, table=True):
+    __tablename__ = "projects"
+    id: int | None = Field(default=None, primary_key=True)
+    name: str = Field(max_length=30)
+    description: str | None = Field(max_length=255)
+    category:project_cat
+    created_at: datetime = Field(sa_column_kwargs={"server_default": func.now()})
+    user_id: int | None = Field(default=None, foreign_key="users.id")
+
+    user: User | None = Relationship(back_populates="projects")
+
+
+
