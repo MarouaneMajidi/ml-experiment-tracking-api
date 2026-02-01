@@ -1,5 +1,4 @@
 from pwdlib import PasswordHash
-from app.db import SessionDep
 
 password_hash = PasswordHash.recommended()
 

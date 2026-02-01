@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import List
 from datetime import datetime
 from sqlalchemy import func
 from sqlmodel import Field, SQLModel , Relationship
@@ -16,7 +16,7 @@ class User(SQLModel, table=True):
     is_admin: bool = Field(default=False)
     created_at: datetime = Field(sa_column_kwargs={"server_default": func.now()})
 
-    projects: list["Project"] = Relationship(back_populates="user")
+    projects: List["Project"] = Relationship(back_populates="user")
 
 
 
