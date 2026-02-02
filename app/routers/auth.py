@@ -1,12 +1,13 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from sqlmodel import select
 from app.db import SessionDep
-from app.schemas.user import UserSent, UserResponse, User_conn
+from app.schemas.user import UserSent, UserResponse
 from app.schemas.token import Token
 from app.models.models import User
 from app.utility import hash
 from app.utility.jwt import  create_access_token,EXPIRE_TIME
 from datetime import timedelta
+from fastapi.security import OAuth2PasswordRequestForm
 router = APIRouter(
     prefix="/auth",
     tags=["authentification"],
@@ -29,12 +30,12 @@ def sign_up(user:UserSent,session: SessionDep):
     return user_orm
 
 @router.post('/sign-in',response_model=Token)    
-def sign_in(user_request:User_conn, session: SessionDep):
-    statement = select(User).where(User.email == user_request.email)
+def sign_in(session: SessionDep,form_data: OAuth2PasswordRequestForm = Depends()):
+    statement = select(User).where(User.email == form_data.username)
     user = session.exec(statement).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="email or password are invalid") 
-    if not hash.verify_password(user_request.password, user.password):
+    if not hash.verify_password(form_data.password, user.password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="email or password are invalid")
     
     access_token_expires = timedelta(minutes=EXPIRE_TIME)
