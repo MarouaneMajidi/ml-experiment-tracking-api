@@ -29,7 +29,7 @@ def get_experiment(experiment_id:int,
     return exp
 
 
-@router.post('/{project_id}/experiments')
+@router.post('/{project_id}/experiments',response_model=ExperimentRes)
 def add_experiment(project_id:int,
                    exp_request:ExperimentSent,
                    session:SessionDep,
