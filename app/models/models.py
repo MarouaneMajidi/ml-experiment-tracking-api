@@ -40,13 +40,13 @@ class Project(SQLModel, table=True):
 
     user: User | None = Relationship(back_populates="projects")
 
-    experiments:List["Experiments"] = Relationship(back_populates="project")
+    experiments:List["Experiment"] = Relationship(back_populates="project")
 
 # Experiment (id_Experiment, model_Experiment, parameters_Experiment, metrics_Experiment,
 #  created_at_Experiment, #id_Project) 
 
 
-class Experiments(SQLModel,table=True):
+class Experiment(SQLModel,table=True):
     id:int | None = Field(default=None, primary_key=True)
     model:str = Field(max_length=30)
     parameters:Dict = Field(sa_column=Column(JSONB))

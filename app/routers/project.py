@@ -3,7 +3,7 @@
 # GET /projects/{project_id}
 # DELETE /projects/{project_id}
 
-from fastapi import APIRouter, HTTPException, status, Depends
+from fastapi import APIRouter, HTTPException, Depends
 from sqlmodel import select
 from app.db import SessionDep
 from app.models.models import Project,User
@@ -57,4 +57,3 @@ def delete_project(project_id:int,session: SessionDep,
     session.commit()
 
     return {'message':'deleted successefully'}
-    
