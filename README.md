@@ -4,6 +4,14 @@ FastAPI-based REST API for tracking machine learning experiments.
 
 > **Learning Project** - Built to learn FastAPI, SQLModel, and REST API development.
 
+
+## API Documentation
+
+<img width="1451" height="892" alt="Image" src="https://github.com/user-attachments/assets/312d3b38-16dc-41eb-9d68-a0d7d9661853" />
+
+*Interactive API documentation available at http://localhost:8000/docs*
+
+
 ## Setup
 
 ### Option 1: Using `uv` (recommended)
