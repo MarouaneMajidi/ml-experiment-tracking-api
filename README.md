@@ -46,15 +46,13 @@ uvicorn app.main:app --reload
 Create a `.env` file:
 
 ```env
-DATABASE_URL=postgresql://user:password@localhost:5432/dbname
-SECRET_KEY=your-secret-key
-ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=30
+DATABASE_URL="postgresql://user:password@localhost:5432/db_name"
+SECRET_KEY="change_me_to_a_secure_random_string"
+ALGORITHM="HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES=15
 ```
 
 ---
-
-API docs: http://localhost:8000/docs
 
 ## Testing with Fake Data
 
