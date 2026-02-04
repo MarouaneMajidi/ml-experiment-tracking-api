@@ -1,8 +1,9 @@
-from typing import List
+from typing import List,Dict
 from datetime import datetime
 from sqlalchemy import func
-from sqlmodel import Field, SQLModel , Relationship
+from sqlmodel import Field, SQLModel , Relationship, Column
 from enum import Enum
+from sqlalchemy.dialects.postgresql import JSONB
 
 # User (id_User, username_User, email_User, password_User, is_admin_User, created_at_User)
 
@@ -38,6 +39,23 @@ class Project(SQLModel, table=True):
     user_id: int | None = Field(default=None, foreign_key="users.id")
 
     user: User | None = Relationship(back_populates="projects")
+
+    experiments:List["Experiments"] = Relationship(back_populates="project")
+
+# Experiment (id_Experiment, model_Experiment, parameters_Experiment, metrics_Experiment,
+#  created_at_Experiment, #id_Project) 
+
+
+class Experiments(SQLModel,table=True):
+    id:int | None = Field(default=None, primary_key=True)
+    model:str = Field(max_length=30)
+    parameters:Dict = Field(sa_column=Column(JSONB))
+    metrics:Dict = Field(sa_column=Column(JSONB))
+    created_at:datetime = Field(sa_column_kwargs={"server_default": func.now()})
+    project_id: int | None = Field(default=None, foreign_key="projects.id")
+
+    project:Project | None = Relationship(back_populates="experiments")
+
 
 
 
